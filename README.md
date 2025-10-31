@@ -20,6 +20,7 @@ docker pull yinyoyo6/rag-takeout-assistant:latest
 # 2. 运行容器
 docker run -d \
   --name rag-assistant \
+  -v <下载的项目的路径>：root/workdir \ # 将项目挂载，必须是root/workdir，否则需要自己改路径
   -p 8888:8888 \
   -p 5173:5173 \
   --network milvus \
@@ -29,6 +30,23 @@ docker run -d \
 # 前端: http://localhost:5173
 # 后端: http://localhost:8888
 ```
+# 4.模型下载
+  5个模型
+  1.vllm部署的模型
+  2.ollama部署的模型
+  3.分类的模型
+  4.embedding的模型
+  5.rerank中的cross embedding模型
+  可自行根据算力选择合适的模型
+  推荐将模型目录与project并行：
+  例子：modles/models/qwen/Qwen3-4B
+
+# 构建向量数据库
+数据集：通过网盘分享的文件：mds.zip
+链接: https://pan.baidu.com/s/1tgYXTwGstxmHNNafYlrxZg 提取码: emj6
+拿到数据集后运行\project\backend\data文件即可（若使用data文件需要使用milvus数据库，否则也可以选择自己的数据库）
+  
+  
 
 **注意**: 需要先启动Milvus服务，并确保容器连接到milvus网络。
 
