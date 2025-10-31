@@ -1,10 +1,40 @@
 # 外卖RAG咨询助手
 
+[![Docker Hub](https://img.shields.io/docker/v/yinyoyo6/rag-takeout-assistant?label=Docker%20Hub&logo=docker)](https://hub.docker.com/r/yinyoyo6/rag-takeout-assistant)
+[![Docker Pulls](https://img.shields.io/docker/pulls/yinyoyo6/rag-takeout-assistant)](https://hub.docker.com/r/yinyoyo6/rag-takeout-assistant)
+[![Docker Image Size](https://img.shields.io/docker/image-size/yinyoyo6/rag-takeout-assistant/latest)](https://hub.docker.com/r/yinyoyo6/rag-takeout-assistant)
+[![GitHub](https://img.shields.io/badge/GitHub-Repository-blue?logo=github)](https://github.com/yinyoyo6/RAG-Takeout-LLM-Assistant)
+
 基于 RAG（检索增强生成）技术的智能外卖咨询系统，支持双引擎、双检索模式。
+
+🐳 **Docker Hub**: https://hub.docker.com/r/yinyoyo6/rag-takeout-assistant
 
 ## 🚀 快速启动
 
-### 1. 一键启动所有服务
+### 方式1: 使用Docker镜像（推荐）
+
+```bash
+# 1. 拉取镜像
+docker pull yinyoyo6/rag-takeout-assistant:latest
+
+# 2. 运行容器
+docker run -d \
+  --name rag-assistant \
+  -p 8888:8888 \
+  -p 5173:5173 \
+  --network milvus \
+  yinyoyo6/rag-takeout-assistant:latest
+
+# 3. 访问服务
+# 前端: http://localhost:5173
+# 后端: http://localhost:8888
+```
+
+**注意**: 需要先启动Milvus服务，并确保容器连接到milvus网络。
+
+### 方式2: 本地启动所有服务
+
+#### 1. 一键启动所有服务
 
 ```bash
 ./start_all.sh
@@ -15,11 +45,11 @@
 - 前端服务 (Vue3): http://localhost:5173  
 - vLLM引擎: http://localhost:8001
 
-### 2. 访问界面
+#### 2. 访问界面
 
 打开浏览器访问: **http://localhost:5173**
 
-### 3. 停止服务
+#### 3. 停止服务
 
 ```bash
 ./stop_all.sh
@@ -172,6 +202,12 @@ curl -X POST http://localhost:8888/api/reset \
 - **工作时间**: 周一至周五 9:00-18:00
 
 ## 📝 更新日志
+
+### v2.0 (2025-10-31)
+- ✅ Docker镜像发布到Docker Hub
+- ✅ 添加Docker快速部署方式
+- ✅ 项目开源到GitHub
+- ✅ README文档优化，添加徽章和链接
 
 ### v1.1 (2025-10-31)
 - ✅ 前端界面优化，添加图片头像
