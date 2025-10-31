@@ -29,7 +29,7 @@ docker run -d \
 # 3. 访问服务
 # 前端: http://localhost:5173
 # 后端: http://localhost:8888
-```
+
 # 4.模型下载
   5个模型
   1.vllm部署的模型
@@ -40,6 +40,7 @@ docker run -d \
   可自行根据算力选择合适的模型
   推荐将模型目录与project并行：
   例子：modles/models/qwen/Qwen3-4B
+```
 
 # 构建向量数据库
 数据集：通过网盘分享的文件：mds.zip
